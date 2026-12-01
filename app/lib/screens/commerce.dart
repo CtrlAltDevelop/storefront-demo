@@ -1823,9 +1823,14 @@ class _AccountScreenState extends State<AccountScreen> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const CircleAvatar(
+                CircleAvatar(
                   radius: 32,
-                  child: Icon(Icons.person_outline, size: 36),
+                  backgroundImage: '${profile['avatar_url'] ?? ''}'.isEmpty
+                      ? null
+                      : NetworkImage('${profile['avatar_url']}'),
+                  child: '${profile['avatar_url'] ?? ''}'.isEmpty
+                      ? const Icon(Icons.person_outline, size: 36)
+                      : null,
                 ),
                 heading(
                   '${profile['display_name']?.toString().isNotEmpty == true ? profile['display_name'] : 'Good to see you.'}',
@@ -1839,32 +1844,8 @@ class _AccountScreenState extends State<AccountScreen> {
                   action: () async {
                     await showDialog<void>(
                       context: context,
-                      builder: (_) => EntryDialog(
-                        title: 'Your profile',
-                        fields: {
-                          for (final k in [
-                            'display_name',
-                            'bio',
-                            'locale',
-                            'timezone',
-                          ])
-                            k: '${profile[k] ?? ''}',
-                        },
-                        labels: const {
-                          'display_name': 'Display name',
-                          'bio': 'A little about you',
-                          'locale': 'Locale (en-us)',
-                          'timezone': 'Time zone (UTC)',
-                        },
-                        optional: const {'bio'},
-                        submit: (v) async {
-                          await widget.api.request(
-                            'PATCH',
-                            'users/me/profile',
-                            body: v,
-                          );
-                        },
-                      ),
+                      builder: (_) =>
+                          ProfileEditor(api: widget.api, profile: profile),
                     );
                     refresh();
                   },

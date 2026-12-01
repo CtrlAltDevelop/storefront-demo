@@ -3,6 +3,8 @@
 import 'dart:html' as html;
 import 'dart:convert';
 
+import 'package:flutter_web_plugins/url_strategy.dart' show usePathUrlStrategy;
+
 void Function() listenForSocial(
   String apiOrigin,
   void Function(String) onMessage,
@@ -74,3 +76,5 @@ void setPageMetadata(Map<String, dynamic> meta, Map<String, dynamic> jsonLd) {
     html.document.head?.append(element);
   }
 }
+
+void configureBrowserRouting() => usePathUrlStrategy();

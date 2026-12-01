@@ -379,4 +379,92 @@ void main() {
       expect(find.text('Your top-up is confirmed'), findsNothing);
     },
   );
+  testWidgets(
+    'Publishing studio changes a selected page through its domain action',
+    (tester) async {
+      var live = false;
+      http.Request? publication;
+      final api = client((r) {
+        if (r.url.path.endsWith('/users/me')) return {'is_staff': true};
+        if (r.method == 'POST') {
+          publication = r;
+          live = true;
+          return {'is_live': true};
+        }
+        return {
+          'total': 1,
+          'items': [
+            {
+              'id': 'page-id',
+              'name': 'QA story',
+              'slug': 'qa-story',
+              'status': live ? 'published' : 'draft',
+              'is_live': live,
+              'preview': 'preview',
+            },
+          ],
+        };
+      });
+      await mount(tester, EditorialStudio(api: api, area: 'content'));
+      await tester.tap(find.text('Publish now'));
+      await tester.pumpAndSettle();
+      expect(
+        publication!.url.path,
+        '/api/v1/demo/operator/pages/page-id/publication',
+      );
+      expect(jsonDecode(publication!.body), {'publish': true});
+      expect(find.text('Published and visible'), findsOneWidget);
+    },
+  );
+  testWidgets('Profile editor sends all supported personal preferences', (
+    tester,
+  ) async {
+    http.Request? patch;
+    final api = client((r) {
+      patch = r;
+      return {};
+    });
+    await mount(
+      tester,
+      Builder(
+        builder: (context) => TextButton(
+          onPressed: () => showDialog<void>(
+            context: context,
+            builder: (_) => ProfileEditor(
+              api: api,
+              profile: const {
+                'display_name': 'QA shopper',
+                'locale': 'en-us',
+                'timezone': 'UTC',
+                'marketing_opt_in': false,
+              },
+            ),
+          ),
+          child: const Text('Edit'),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Edit'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Send me news and collection updates'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save profile'));
+    await tester.pumpAndSettle();
+    expect(patch!.url.path, '/api/v1/users/me/profile');
+    final body = jsonDecode(patch!.body) as Map;
+    expect(
+      body.keys,
+      containsAll([
+        'display_name',
+        'avatar_url',
+        'bio',
+        'locale',
+        'timezone',
+        'date_of_birth',
+        'marketing_opt_in',
+      ]),
+    );
+    expect(body['marketing_opt_in'], true);
+    expect(body['date_of_birth'], '');
+  });
 }

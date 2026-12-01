@@ -79,6 +79,8 @@ class _PackageWorkspaceState extends State<PackageWorkspace> {
     'Audit',
     'Discover',
     'Shop management',
+    'Catalogue studio',
+    'Review moderation',
     'Finance desk',
     'Support desk',
     'System',
@@ -191,7 +193,12 @@ class _PackageWorkspaceState extends State<PackageWorkspace> {
             if (group == 'Shop management') OrderDesk(api: widget.api),
             if (group == 'Finance desk') FinanceDesk(api: widget.api),
             if (group == 'Support desk') SupportDesk(api: widget.api),
-            if (group == 'Content') const EditorialLinks(area: 'cms'),
+            if (group == 'Content')
+              EditorialStudio(api: widget.api, area: 'content'),
+            if (group == 'Catalogue studio')
+              EditorialStudio(api: widget.api, area: 'catalogue'),
+            if (group == 'Review moderation')
+              EditorialStudio(api: widget.api, area: 'reviews'),
             if (group == 'Wallet tools')
               MoneyMovement(
                 key: ValueKey(widget.api.token.hashCode),
@@ -885,6 +892,14 @@ class ContentBrowser extends StatefulWidget {
 }
 
 class _ContentBrowserState extends State<ContentBrowser> {
+  // Clear editorial metadata when returning to commerce. Ignore late page loads
+  // after navigation so a disposed preview cannot overwrite the current title.
+  @override
+  void dispose() {
+    setPageMetadata(const {}, const {});
+    super.dispose();
+  }
+
   late String? page = widget.initialPage;
   String language = 'en-us';
   void openPage(String name) {
@@ -981,10 +996,12 @@ class _ContentBrowserState extends State<ContentBrowser> {
                   if (widget.preview != null) 'preview': widget.preview!,
                 },
               );
-              setPageMetadata(
-                record(result['meta']),
-                record(result['json_ld']),
-              );
+              if (mounted) {
+                setPageMetadata(
+                  record(result['meta']),
+                  record(result['json_ld']),
+                );
+              }
               return result;
             },
             builder: (data, _) => panel(

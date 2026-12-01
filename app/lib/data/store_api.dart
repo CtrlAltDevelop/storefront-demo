@@ -68,7 +68,7 @@ class StoreApi {
   Future<dynamic> request(
     String method,
     String path, {
-    Map<String, String>? query,
+    Map<String, dynamic>? query,
     Object? body,
   }) => _request(method, '/api/v1/$path', query: query, body: body);
 
@@ -80,7 +80,7 @@ class StoreApi {
   Future<dynamic> at(
     String method,
     String path, {
-    Map<String, String>? query,
+    Map<String, dynamic>? query,
     Object? body,
   }) => _request(method, path, query: query, body: body);
 
@@ -146,7 +146,7 @@ class StoreApi {
   Future<dynamic> _request(
     String method,
     String path, {
-    Map<String, String>? query,
+    Map<String, dynamic>? query,
     Object? body,
     bool allowRefresh = true,
   }) async {
