@@ -1,0 +1,27 @@
+{
+  "v1": {
+    "routes": [
+      {
+        "app_config": "infrastructure.common.apps.CommonConfig",
+        "prefix": "/health",
+        "router": "infrastructure.common.rest.api.router",
+        "tag": "Health",
+        "description": "Liveness and readiness probes, for a load balancer and an orchestrator. Public, so a probe needs no credential."
+      },
+      {
+        "app_config": "apps.audit.apps.AuditConfig",
+        "prefix": "/audit",
+        "router": "apps.audit.rest.router",
+        "tag": "Audit",
+        "description": "Append-only record of who changed what and when. Staff read it; nothing writes it over the API."
+      },
+      {
+        "app_config": "infrastructure.common.apps.CommonConfig",
+        "prefix": "/demo",
+        "router": "infrastructure.common.demo.router",
+        "tag": "Local demo workflows",
+        "description": "Opt-in development showcase adapters for captured delivery, provider readiness, native transport checks and permission-checked operator workflows. Disabled outside the local demo."
+      }
+    ]
+  }
+}

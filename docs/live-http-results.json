@@ -1,0 +1,947 @@
+{
+  "base": "http://127.0.0.1:8000",
+  "checks": [
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/login",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/login",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/login",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health/live",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/audit/entries",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/inbox",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/directory",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/connections",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/operator/finance",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/operator/orders",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/2fa/methods",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/token/sessions",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/clubs",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/me",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/missions",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/awards",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/leaderboard",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/events",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/pages",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/site",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/menus",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/sitemap.xml",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/flags/me",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/flags/",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications/count",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications/unread-count",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/categories",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/brands",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/sellers",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/listings",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/collections",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/favourites",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/reviews/mine",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/cart",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/addresses",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/shipping-methods",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/orders",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/unread",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/categories",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/channels",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/tags",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/canned-replies",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/stats",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/balance",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/methods",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/rates",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/entries",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/checkpoints",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/gateways",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/webhooks",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/files",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/directory",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/flags/qa-d1151d71a1",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/flags/qa-d1151d71a1",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/flags/qa-d1151d71a1/overrides/5279c9af-37f9-4cd8-8d1f-789cce239787",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/flags/me",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/flags/qa-d1151d71a1/overrides/5279c9af-37f9-4cd8-8d1f-789cce239787",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/flags/qa-d1151d71a1",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/audit/entries",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications/6de86d42-732e-4dcf-92d4-e55c886bc2f9",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/6de86d42-732e-4dcf-92d4-e55c886bc2f9/read",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/6de86d42-732e-4dcf-92d4-e55c886bc2f9/unread",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/6de86d42-732e-4dcf-92d4-e55c886bc2f9/dismiss",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/6de86d42-732e-4dcf-92d4-e55c886bc2f9/restore",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/clubs",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/clubs/the-edit-club/levels",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/addresses",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/addresses",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/shop/addresses/82e15f0d-4090-4a8c-b858-b4a4b72f5415/default",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/shop/addresses/82e15f0d-4090-4a8c-b858-b4a4b72f5415",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/shop/addresses/310c7ce6-ffac-43a7-a348-ee93408b350a/default",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/shop/addresses/82e15f0d-4090-4a8c-b858-b4a4b72f5415",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/signup",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/cart/items",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/cart",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/shop/cart/items/993e55fa-d7d4-4a74-a5e3-92966b86dd69",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/shop/cart/items/993e55fa-d7d4-4a74-a5e3-92966b86dd69",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/transfers",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/transfers",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/134ba377-62d8-4bac-9a0e-67cf919b706d",
+      "status": 404,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/134ba377-62d8-4bac-9a0e-67cf919b706d/claim",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/134ba377-62d8-4bac-9a0e-67cf919b706d/assign",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/134ba377-62d8-4bac-9a0e-67cf919b706d/priority",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/tags",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/134ba377-62d8-4bac-9a0e-67cf919b706d/tags",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/134ba377-62d8-4bac-9a0e-67cf919b706d/notes",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/134ba377-62d8-4bac-9a0e-67cf919b706d/messages",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/support/messages/aaf8a230-9bf8-4561-b759-18bd96944570",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/support/messages/aaf8a230-9bf8-4561-b759-18bd96944570",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/134ba377-62d8-4bac-9a0e-67cf919b706d/read",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/134ba377-62d8-4bac-9a0e-67cf919b706d/unread",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/134ba377-62d8-4bac-9a0e-67cf919b706d/typing",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/134ba377-62d8-4bac-9a0e-67cf919b706d/close",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/134ba377-62d8-4bac-9a0e-67cf919b706d/rating",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/134ba377-62d8-4bac-9a0e-67cf919b706d/reopen",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/134ba377-62d8-4bac-9a0e-67cf919b706d/status",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/134ba377-62d8-4bac-9a0e-67cf919b706d/participants",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/134ba377-62d8-4bac-9a0e-67cf919b706d",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/groups",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/0992aa5e-b5ae-4d2f-a34c-145dabf9e323",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/0992aa5e-b5ae-4d2f-a34c-145dabf9e323/leave",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/0992aa5e-b5ae-4d2f-a34c-145dabf9e323/participants",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/0992aa5e-b5ae-4d2f-a34c-145dabf9e323/participants",
+      "status": 404,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/categories",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/categories/electronics",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/categories/fashion",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/sellers",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/sellers/field-market",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/sellers/the-edit",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/collections",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/collections/staff-picks",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/orders",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/orders/S20261201D8FB7E22",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/orders/S202612017F958C71",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/entries",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/entries/18604d15-20d0-425d-af5f-6e1efff20b04",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/entries/a9fd317f-06fb-4b4d-9103-4a2934a217cd",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/methods",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/methods/demo-card",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/methods/demo-bank-transfer",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/token/sessions",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/made-to-order-shelf",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/made-to-order-shelf/reviews",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/made-to-order-shelf/related",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/arc-desk-lamp",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/arc-desk-lamp/reviews",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/arc-desk-lamp/related",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/ceramic-breakfast-set",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/ceramic-breakfast-set/reviews",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/ceramic-breakfast-set/related",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/weekend-tote",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/weekend-tote/reviews",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/weekend-tote/related",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/everyday-tee",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/everyday-tee/reviews",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/everyday-tee/related",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/field-watch",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/field-watch/reviews",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/field-watch/related",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/studio-headphones",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/studio-headphones/reviews",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/studio-headphones/related",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/featherbook-14",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/featherbook-14/reviews",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/featherbook-14/related",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/pages",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/pages/field-guide",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/pages/about-the-edit",
+      "status": 200,
+      "passed": true
+    }
+  ]
+}

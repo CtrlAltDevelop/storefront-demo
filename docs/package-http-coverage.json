@@ -1,0 +1,1640 @@
+{
+  "source": "Django test client responses from the complete package test suite",
+  "exit_status": 0,
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/api/v1/health/live",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "statuses": [
+        200,
+        503
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/audit/entries",
+      "statuses": [
+        200,
+        403
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/inbox",
+      "statuses": [],
+      "successful_response": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/directory",
+      "statuses": [],
+      "successful_response": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/users/me/profile",
+      "statuses": [
+        200,
+        400,
+        401,
+        403
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/signup",
+      "statuses": [
+        200,
+        400,
+        409,
+        422
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/login",
+      "statuses": [
+        200,
+        401,
+        403,
+        422,
+        429
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/logout",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/forgot",
+      "statuses": [
+        200,
+        400,
+        422
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/reset",
+      "statuses": [
+        200,
+        400,
+        410,
+        422
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/change",
+      "statuses": [
+        200,
+        400,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/email-code/signup/start",
+      "statuses": [
+        200,
+        422
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/email-code/signup/verify",
+      "statuses": [
+        200,
+        409,
+        422
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/email-code/login/start",
+      "statuses": [
+        200,
+        400,
+        422,
+        429
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/email-code/login/verify",
+      "statuses": [
+        200,
+        400,
+        404,
+        410,
+        422,
+        429
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/email-code/logout",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/sms-code/signup/start",
+      "statuses": [
+        200,
+        422
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/sms-code/signup/verify",
+      "statuses": [
+        200,
+        409,
+        422
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/sms-code/login/start",
+      "statuses": [
+        200,
+        400,
+        422,
+        429
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/sms-code/login/verify",
+      "statuses": [
+        200,
+        400,
+        404,
+        410,
+        422
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/sms-code/logout",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/magic-link/signup/start",
+      "statuses": [
+        200,
+        422
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/magic-link/login/start",
+      "statuses": [
+        200,
+        400,
+        422,
+        429
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/magic-link/verify",
+      "statuses": [
+        200,
+        404,
+        410,
+        422
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/magic-link/logout",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/challenge",
+      "statuses": [
+        200,
+        400,
+        410,
+        422
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/verify",
+      "statuses": [
+        200,
+        400,
+        410,
+        422
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/2fa/methods",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/totp/enroll",
+      "statuses": [
+        200,
+        401,
+        409
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/totp/confirm",
+      "statuses": [
+        200,
+        400,
+        401,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/sms/enroll",
+      "statuses": [
+        200,
+        401,
+        404,
+        409
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/sms/confirm",
+      "statuses": [
+        200,
+        400,
+        401,
+        410
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/email/enroll",
+      "statuses": [
+        200,
+        400,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/email/confirm",
+      "statuses": [
+        200,
+        400,
+        401,
+        410
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/recovery/generate",
+      "statuses": [
+        200,
+        401,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/auth/2fa/{method}",
+      "statuses": [
+        200,
+        401,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/token/refresh",
+      "statuses": [
+        200,
+        400,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/token/revoke",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/token/sessions",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/auth/token/sessions/{session_id}",
+      "statuses": [
+        200,
+        401,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/token/exchange",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/token/from-session",
+      "statuses": [
+        200,
+        401,
+        403
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/oauth/google/start",
+      "statuses": [
+        302,
+        503
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/oauth/google/callback",
+      "statuses": [
+        302,
+        400
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/oauth/apple/start",
+      "statuses": [
+        302
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/oauth/apple/callback",
+      "statuses": [
+        400
+      ],
+      "successful_response": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/oauth/microsoft/start",
+      "statuses": [
+        302
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/oauth/microsoft/callback",
+      "statuses": [
+        400
+      ],
+      "successful_response": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/oauth/github/start",
+      "statuses": [
+        302
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/oauth/github/callback",
+      "statuses": [
+        400
+      ],
+      "successful_response": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/clubs",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/clubs/{slug}",
+      "statuses": [
+        200,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/clubs/{slug}/levels",
+      "statuses": [],
+      "successful_response": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/me",
+      "statuses": [
+        200,
+        401,
+        409
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/club/join",
+      "statuses": [
+        200,
+        409
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/club/leave",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/missions",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/awards",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/leaderboard",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/events",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/pages",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/site",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/menus",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/menus/{menu_name}",
+      "statuses": [
+        200,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/pages/{page_name}",
+      "statuses": [
+        200,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/sitemap.xml",
+      "statuses": [
+        200,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/flags/me",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/flags/",
+      "statuses": [
+        200,
+        403
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/flags/{key}",
+      "statuses": [
+        200,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/flags/{key}",
+      "statuses": [
+        200,
+        403,
+        422
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/flags/{key}",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/flags/{key}/overrides/{user_id}",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "statuses": [
+        200,
+        401,
+        422
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications/count",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications/unread-count",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/read-all",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/dismiss-all",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications/{notification_id}",
+      "statuses": [
+        200,
+        401,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/{notification_id}/read",
+      "statuses": [
+        200,
+        401,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/{notification_id}/unread",
+      "statuses": [
+        200,
+        401,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/{notification_id}/dismiss",
+      "statuses": [
+        200,
+        401,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/{notification_id}/restore",
+      "statuses": [
+        200,
+        401,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/categories",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/categories/{slug}",
+      "statuses": [
+        200,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/brands",
+      "statuses": [],
+      "successful_response": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/sellers",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/sellers/{slug}",
+      "statuses": [
+        200,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/listings",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/listings/{key}",
+      "statuses": [
+        200,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/collections",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/collections/{slug}",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/{slug}",
+      "statuses": [
+        200,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/products/{slug}/view",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/{slug}/related",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/{slug}/reviews",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/products/{slug}/reviews",
+      "statuses": [
+        200,
+        400,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/shop/products/{slug}/reviews",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/shop/products/{slug}/like",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/shop/products/{slug}/like",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/favourites",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/reviews/mine",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/cart",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/shop/cart",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/cart/items",
+      "statuses": [
+        200,
+        400,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/shop/cart/items/{item_id}",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/shop/cart/items/{item_id}",
+      "statuses": [
+        404
+      ],
+      "successful_response": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/addresses",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/addresses",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/addresses/{address_id}",
+      "statuses": [
+        200,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/shop/addresses/{address_id}",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/shop/addresses/{address_id}",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/shop/addresses/{address_id}/default",
+      "statuses": [],
+      "successful_response": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/shipping-methods",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/cart/coupon",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/checkout",
+      "statuses": [
+        200,
+        400,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/orders",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/orders/{number}",
+      "statuses": [
+        200,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/orders/{number}/invoice",
+      "statuses": [
+        200,
+        401,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/orders/{number}/pay",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/orders/{number}/cancel",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support",
+      "statuses": [
+        200,
+        401,
+        403
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support",
+      "statuses": [
+        201,
+        400,
+        401,
+        422
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/unread",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/categories",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/channels",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/channels",
+      "statuses": [
+        201
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/groups",
+      "statuses": [
+        201
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/direct",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/tags",
+      "statuses": [
+        200,
+        401,
+        403
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/canned-replies",
+      "statuses": [
+        200,
+        401,
+        403
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/stats",
+      "statuses": [
+        200,
+        401,
+        403
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/uploads",
+      "statuses": [
+        201,
+        400,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/{ticket_id}",
+      "statuses": [
+        401,
+        404
+      ],
+      "successful_response": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/{ticket_id}/messages",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/messages",
+      "statuses": [
+        201,
+        400,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/notes",
+      "statuses": [
+        201,
+        401,
+        403
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/read",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/unread",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/status",
+      "statuses": [
+        401,
+        403
+      ],
+      "successful_response": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/close",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/reopen",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/assign",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/claim",
+      "statuses": [
+        200,
+        401,
+        403,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/priority",
+      "statuses": [
+        200,
+        401,
+        403
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/tags",
+      "statuses": [
+        200,
+        400,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/participants",
+      "statuses": [
+        201,
+        401,
+        403
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/join",
+      "statuses": [
+        201
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/leave",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/rating",
+      "statuses": [
+        200,
+        400,
+        401,
+        403
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/typing",
+      "statuses": [
+        200,
+        401,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/support/messages/{message_id}",
+      "statuses": [
+        200,
+        401,
+        403
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/support/messages/{message_id}",
+      "statuses": [
+        200,
+        401,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/balance",
+      "statuses": [],
+      "successful_response": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/methods",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/methods/{code}",
+      "statuses": [],
+      "successful_response": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/quotes",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/rates",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/exchange",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/entries",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/checkpoints",
+      "statuses": [],
+      "successful_response": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/deposits",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/gateways",
+      "statuses": [],
+      "successful_response": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/gateways/{method}/deposits",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/withdrawals",
+      "statuses": [
+        200,
+        400
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/transfers",
+      "statuses": [],
+      "successful_response": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/entries/{entry_id}",
+      "statuses": [
+        404
+      ],
+      "successful_response": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/entries/{entry_id}/cancel",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/hooks/{method_code}",
+      "statuses": [
+        200,
+        400,
+        401,
+        404,
+        409
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/webhooks",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/webhooks",
+      "statuses": [
+        201,
+        400
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/webhooks/{endpoint_id}",
+      "statuses": [
+        204,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/webhooks/{endpoint_id}/rotate-secret",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/webhooks/{endpoint_id}/deliveries",
+      "statuses": [
+        200
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/files",
+      "statuses": [
+        201,
+        400,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/files",
+      "statuses": [
+        200,
+        401
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/files/{file_id}",
+      "statuses": [
+        200,
+        401,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/files/{file_id}",
+      "statuses": [
+        200,
+        401,
+        404
+      ],
+      "successful_response": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/files/{file_id}/download",
+      "statuses": [
+        200,
+        401,
+        404
+      ],
+      "successful_response": true
+    }
+  ]
+}

@@ -1,0 +1,1281 @@
+{
+  "source": "Live local OpenAPI contract",
+  "coverage_kind": "Reachable UI operation coverage, not a claim of individual end-to-end testing for every endpoint",
+  "paths": 165,
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/api/v1/health/live",
+      "action": "Liveness check",
+      "feature": "health",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health/ready",
+      "action": "Readiness check",
+      "feature": "health",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/audit/entries",
+      "action": "Audit entries, newest first",
+      "feature": "audit",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/inbox",
+      "action": "Read local demo email and SMS deliveries",
+      "feature": "demo",
+      "ui": "local inbox / member directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/directory",
+      "action": "Read the three local demo identities",
+      "feature": "demo",
+      "ui": "local inbox / member directory"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me",
+      "action": "The signed-in account and its profile",
+      "feature": "users",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/users/me/profile",
+      "action": "Update the signed-in account's profile",
+      "feature": "users",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/signup",
+      "action": "Create an account with a password",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/login",
+      "action": "Sign in with a password",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/logout",
+      "action": "Sign out",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/forgot",
+      "action": "Request a password reset code",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/reset",
+      "action": "Set a new password with a reset code",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/change",
+      "action": "Change the password on this account",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/email-code/signup/start",
+      "action": "Send a sign-up code by email",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/email-code/signup/verify",
+      "action": "Create an account with an emailed code",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/email-code/login/start",
+      "action": "Send a sign-in code by email",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/email-code/login/verify",
+      "action": "Sign in with an emailed code",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/email-code/logout",
+      "action": "Sign out",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/sms-code/signup/start",
+      "action": "Send a sign-up code by SMS",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/sms-code/signup/verify",
+      "action": "Create an account with an SMS code",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/sms-code/login/start",
+      "action": "Send a sign-in code by SMS",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/sms-code/login/verify",
+      "action": "Sign in with an SMS code",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/sms-code/logout",
+      "action": "Sign out",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/magic-link/signup/start",
+      "action": "Email a sign-up link",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/magic-link/login/start",
+      "action": "Email a sign-in link",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/magic-link/verify",
+      "action": "Sign in with a link token",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/magic-link/logout",
+      "action": "Sign out",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/challenge",
+      "action": "Send a code for a pending sign-in",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/verify",
+      "action": "Finish a sign-in with a second factor",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/2fa/methods",
+      "action": "List the second factors on this account",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/totp/enroll",
+      "action": "Start authenticator-app enrolment",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/totp/confirm",
+      "action": "Confirm authenticator-app enrolment",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/sms/enroll",
+      "action": "Start SMS second-factor enrolment",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/sms/confirm",
+      "action": "Confirm SMS second-factor enrolment",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/email/enroll",
+      "action": "Start email second-factor enrolment",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/email/confirm",
+      "action": "Confirm email second-factor enrolment",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/recovery/generate",
+      "action": "Replace the recovery codes on this account",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/auth/2fa/{method}",
+      "action": "Turn off a second factor",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/token/refresh",
+      "action": "Exchange a refresh token for a new pair",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/token/revoke",
+      "action": "Revoke the presented credential",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/token/sessions",
+      "action": "List this account's live sessions",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/auth/token/sessions/{session_id}",
+      "action": "End one of this account's sessions",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/token/exchange",
+      "action": "Exchange a browser session for a bearer credential",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/token/from-session",
+      "action": "Mint a bearer credential for the signed-in admin session",
+      "feature": "auth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/oauth/google/start",
+      "action": "Start",
+      "feature": "oauth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/oauth/google/callback",
+      "action": "Callback",
+      "feature": "oauth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/oauth/apple/start",
+      "action": "Start",
+      "feature": "oauth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/oauth/apple/callback",
+      "action": "Callback",
+      "feature": "oauth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/oauth/microsoft/start",
+      "action": "Start",
+      "feature": "oauth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/oauth/microsoft/callback",
+      "action": "Callback",
+      "feature": "oauth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/oauth/github/start",
+      "action": "Start",
+      "feature": "oauth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/oauth/github/callback",
+      "action": "Callback",
+      "feature": "oauth",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/clubs",
+      "action": "Every club this deployment runs",
+      "feature": "club",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/clubs/{slug}",
+      "action": "One club and its ladder",
+      "feature": "club",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/clubs/{slug}/levels",
+      "action": "One club's ladder",
+      "feature": "club",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/me",
+      "action": "Where this account stands",
+      "feature": "club",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/club/join",
+      "action": "Join a club",
+      "feature": "club",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/club/leave",
+      "action": "Leave your club",
+      "feature": "club",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/missions",
+      "action": "What your club pays for",
+      "feature": "club",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/awards",
+      "action": "Every XP you have been paid",
+      "feature": "club",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/leaderboard",
+      "action": "Your club, by XP",
+      "feature": "club",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/club/events",
+      "action": "What a mission can be built out of",
+      "feature": "club",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/pages",
+      "action": "List every published page",
+      "feature": "cms",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/site",
+      "action": "Read the site metadata",
+      "feature": "cms",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/menus",
+      "action": "List every menu",
+      "feature": "cms",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/menus/{menu_name}",
+      "action": "Read one menu",
+      "feature": "cms",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/pages/{page_name}",
+      "action": "Read one page and everything on it",
+      "feature": "cms",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cms/sitemap.xml",
+      "action": "Every live page, as sitemap XML",
+      "feature": "cms",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/flags/me",
+      "action": "Every flag, evaluated for you",
+      "feature": "flags",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/flags/",
+      "action": "Every flag (staff)",
+      "feature": "flags",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/flags/{key}",
+      "action": "One flag (staff)",
+      "feature": "flags",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/flags/{key}",
+      "action": "Create or replace a flag (staff)",
+      "feature": "flags",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/flags/{key}",
+      "action": "Delete a flag (staff)",
+      "feature": "flags",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/flags/{key}/overrides/{user_id}",
+      "action": "Pin a flag for one account (staff)",
+      "feature": "flags",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "action": "List every notification this account can see",
+      "feature": "notifications",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications/count",
+      "action": "Count what matches a filter",
+      "feature": "notifications",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications/unread-count",
+      "action": "Count what is still unread",
+      "feature": "notifications",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/read-all",
+      "action": "Mark everything read",
+      "feature": "notifications",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/dismiss-all",
+      "action": "Empty the tray",
+      "feature": "notifications",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications/{notification_id}",
+      "action": "Read one notification",
+      "feature": "notifications",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/{notification_id}/read",
+      "action": "Mark one notification read",
+      "feature": "notifications",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/{notification_id}/unread",
+      "action": "Mark one notification unread",
+      "feature": "notifications",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/{notification_id}/dismiss",
+      "action": "Take one out of the tray",
+      "feature": "notifications",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/{notification_id}/restore",
+      "action": "Put a dismissed one back",
+      "feature": "notifications",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/categories",
+      "action": "List the category tree",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/categories/{slug}",
+      "action": "Read one category",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/brands",
+      "action": "List every brand",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/sellers",
+      "action": "List every seller",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/sellers/{slug}",
+      "action": "Read one seller",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products",
+      "action": "Search and filter the catalogue",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/listings",
+      "action": "List the named lists",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/listings/{key}",
+      "action": "Read one named list",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/collections",
+      "action": "List curated collections",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/collections/{slug}",
+      "action": "Read one collection",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/{slug}",
+      "action": "Read one product",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/products/{slug}/view",
+      "action": "Record that somebody looked",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/{slug}/related",
+      "action": "Other products like this one",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/products/{slug}/reviews",
+      "action": "Read a product's reviews",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/products/{slug}/reviews",
+      "action": "Write or replace your review",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/shop/products/{slug}/reviews",
+      "action": "Take back your review",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/shop/products/{slug}/like",
+      "action": "Like a product",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/shop/products/{slug}/like",
+      "action": "Unlike a product",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/favourites",
+      "action": "Everything you have liked",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/reviews/mine",
+      "action": "Everything you have reviewed",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/cart",
+      "action": "Read your basket",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/shop/cart",
+      "action": "Empty your basket",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/cart/items",
+      "action": "Add to your basket",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/shop/cart/items/{item_id}",
+      "action": "Change a line's quantity",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/shop/cart/items/{item_id}",
+      "action": "Remove a line",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/addresses",
+      "action": "List your saved addresses",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/addresses",
+      "action": "Save a delivery address",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/addresses/{address_id}",
+      "action": "Read one address",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/shop/addresses/{address_id}",
+      "action": "Edit an address",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/shop/addresses/{address_id}",
+      "action": "Forget an address",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/shop/addresses/{address_id}/default",
+      "action": "Choose the default address",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/shipping-methods",
+      "action": "List delivery options",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/cart/coupon",
+      "action": "Try a coupon code",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/checkout",
+      "action": "Create a pending order",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/orders",
+      "action": "List your orders",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/orders/{number}",
+      "action": "Read one of your orders",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/orders/{number}/invoice",
+      "action": "Read an order's invoice",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/orders/{number}/pay",
+      "action": "Pay an order from your wallet",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/orders/{number}/cancel",
+      "action": "Cancel an unpaid order",
+      "feature": "shop",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support",
+      "action": "List the conversations this account can see",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support",
+      "action": "Open a conversation",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/unread",
+      "action": "Count what is waiting",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/categories",
+      "action": "List what a ticket can be about",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/channels",
+      "action": "List the open channels",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/channels",
+      "action": "Open a channel",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/groups",
+      "action": "Open a private group",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/direct",
+      "action": "Open a private chat",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/tags",
+      "action": "List the desk's tags",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/canned-replies",
+      "action": "List the desk's saved replies",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/stats",
+      "action": "The numbers the desk runs on",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/uploads",
+      "action": "Send a file, before sending a message",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/{ticket_id}",
+      "action": "Read one conversation",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/support/{ticket_id}/messages",
+      "action": "Read a conversation's messages",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/messages",
+      "action": "Say something in a conversation",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/notes",
+      "action": "Leave a staff-only note",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/read",
+      "action": "Mark a conversation read",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/unread",
+      "action": "Mark a conversation unread",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/status",
+      "action": "Move a conversation",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/close",
+      "action": "Close a conversation",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/reopen",
+      "action": "Reopen a conversation",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/assign",
+      "action": "Give a conversation to an agent",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/claim",
+      "action": "Take a conversation yourself",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/priority",
+      "action": "Reprioritise a conversation",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/tags",
+      "action": "Replace a conversation's tags",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/participants",
+      "action": "Add somebody to a conversation",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/join",
+      "action": "Join a channel",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/leave",
+      "action": "Leave a room",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/rating",
+      "action": "Rate a settled conversation",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/support/{ticket_id}/typing",
+      "action": "Say you are typing",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/support/messages/{message_id}",
+      "action": "Rewrite your own message",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/support/messages/{message_id}",
+      "action": "Retract a message",
+      "feature": "support",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet",
+      "action": "This account's wallet and its balance",
+      "feature": "wallet",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/balance",
+      "action": "What is there, and what is on its way",
+      "feature": "wallet",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/methods",
+      "action": "The ways to pay this deployment offers",
+      "feature": "wallet",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/methods/{code}",
+      "action": "One way to pay, in full",
+      "feature": "wallet",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/quotes",
+      "action": "What a movement would cost",
+      "feature": "wallet",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/rates",
+      "action": "The conversion rates in force",
+      "feature": "wallet",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/exchange",
+      "action": "Convert an amount between currencies",
+      "feature": "wallet",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/entries",
+      "action": "Every movement this wallet has had",
+      "feature": "wallet",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/checkpoints",
+      "action": "The archive the balance is read from",
+      "feature": "wallet",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/deposits",
+      "action": "Record money arriving",
+      "feature": "wallet",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/gateways",
+      "action": "The gateways a top-up can go through",
+      "feature": "wallet",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/gateways/{method}/deposits",
+      "action": "Top up through a hosted gateway",
+      "feature": "wallet",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/withdrawals",
+      "action": "Record money leaving",
+      "feature": "wallet",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/transfers",
+      "action": "Move money to another account's wallet",
+      "feature": "wallet",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/entries/{entry_id}",
+      "action": "Read one movement",
+      "feature": "wallet",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/entries/{entry_id}/cancel",
+      "action": "Withdraw it before it lands",
+      "feature": "wallet",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/hooks/{method_code}",
+      "action": "A payment rail confirming one movement",
+      "feature": "wallet",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/webhooks",
+      "action": "List this account's webhook endpoints",
+      "feature": "webhooks",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/webhooks",
+      "action": "Register a webhook endpoint",
+      "feature": "webhooks",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/webhooks/{endpoint_id}",
+      "action": "Delete a webhook endpoint",
+      "feature": "webhooks",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/webhooks/{endpoint_id}/rotate-secret",
+      "action": "Replace the signing secret",
+      "feature": "webhooks",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/webhooks/{endpoint_id}/deliveries",
+      "action": "Recent deliveries to an endpoint, with every attempt",
+      "feature": "webhooks",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/files",
+      "action": "Upload a file",
+      "feature": "files",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/files",
+      "action": "List files this account may see",
+      "feature": "files",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/files/{file_id}",
+      "action": "Read one file's metadata",
+      "feature": "files",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/files/{file_id}",
+      "action": "Delete one file",
+      "feature": "files",
+      "ui": "dedicated view and/or typed workspace action"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/files/{file_id}/download",
+      "action": "Download one file's bytes",
+      "feature": "files",
+      "ui": "dedicated view and/or typed workspace action"
+    }
+  ]
+}

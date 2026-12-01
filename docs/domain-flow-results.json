@@ -1,0 +1,419 @@
+{
+  "target": "local disposable demo",
+  "checks": [
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/login",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/signup",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/operator/finance",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/operator/orders",
+      "status": 403,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/demo/operator/adjustments",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/demo/operator/adjustments",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/balance",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/deposits",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/demo/operator/movements/ca3c7c66-6e04-483e-b5a7-e728e814c0ef/decision",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/demo/operator/movements/ca3c7c66-6e04-483e-b5a7-e728e814c0ef/decision",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/demo/operator/movements/ca3c7c66-6e04-483e-b5a7-e728e814c0ef/decision",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/balance",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/deposits",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/demo/operator/movements/341738f0-6c7d-4af5-9954-d4290ef6fcc3/decision",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/deposits",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/demo/operator/movements/f0826a39-14a6-4e15-87bd-dbe2612ffabf/decision",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/deposits",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/demo/operator/movements/88db4722-befc-411b-8c31-471b88985b55/decision",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/demo/operator/wallets/358166a6-0557-4aa9-8ee4-abe8f0a299a8/status",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/wallet/withdrawals",
+      "status": 409,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/demo/operator/wallets/358166a6-0557-4aa9-8ee4-abe8f0a299a8/status",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/addresses",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/shop/shipping-methods",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/cart/items",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/checkout",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/shop/orders/S202612018DDD7F53/pay",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/demo/operator/orders/S202612018DDD7F53/decision",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/demo/operator/orders/S202612018DDD7F53/decision",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/demo/operator/orders/S202612018DDD7F53/decision",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/demo/operator/orders/S202612018DDD7F53/decision",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/wallet/balance",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/totp/enroll",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/totp/confirm",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/recovery/generate",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/login",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/verify",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/auth/2fa/totp",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/auth/2fa/recovery",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/email/enroll",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/inbox",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/email/confirm",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/login",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/challenge",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/inbox",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/verify",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/auth/2fa/email",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/sms/enroll",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/inbox",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/sms/confirm",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/login",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/challenge",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/inbox",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/2fa/verify",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/auth/2fa/sms",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/email-code/login/start",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/inbox",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/email-code/login/verify",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/magic-link/login/start",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/inbox",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/magic-link/verify",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/forgot",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/demo/inbox",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/reset",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/login",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/change",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/password/login",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/token/sessions",
+      "status": 200,
+      "passed": true
+    }
+  ]
+}
