@@ -4,22 +4,24 @@ Run date: 2026-12-01. Target: the local seeded SQLite demo.
 
 ## Results
 
-- Backend: 3,016 passed, 2 skipped. The skipped wallet concurrency tests require
-  a database with row-level locks; SQLite cannot exercise that guarantee.
-- Flutter: 11 passed, static analysis clean, production web build successful.
-- Running demo: 154 HTTP assertions passed, including expected access refusals.
-- Combined HTTP operation evidence: 179 of 182 published operations returned a
-  successful response in asserted package tests and/or live demo checks.
-- The remaining successful-response gaps are Apple, Microsoft and GitHub OAuth
-  callbacks. Their invalid-request refusals are tested. A successful mocked Google
-  callback is package-test evidence, not a real Google provider roundtrip.
+- Backend: **3,022 passed, 2 skipped**. SQLite cannot exercise the two row-lock concurrency tests.
+- Flutter: **30 passed**, static analysis clean, production web build successful.
+- Original live HTTP checks: **157/157 passed**.
+- Extended domain journeys: **104/104 passed**, including real HTTP, native gRPC readiness and a live WebSocket notification/read-state roundtrip.
+- Desktop and mobile review: all 20 workspace sections opened against the running backend.
 
-The backend suite includes REST, GraphQL, real temporary gRPC servers and socket
-tests. External provider responses inside isolated tests may be simulated.
-The matrix does not mean that all 182 operations were individually driven through
-the browser. Browser checks covered the running storefront, workspace navigation,
-community conversation, wallet tools, webhook history and nullable flag controls;
-widget tests verify the changed form submission payloads.
+The older operation matrix records historical asserted package/live HTTP evidence
+(179 successful operations out of 182). It is not a count of browser journeys or
+proof of external provider success. Current evidence is also recorded separately
+in `domain-flow-results.json` and `live-http-results.json`.
+
+The backend suite covers REST, GraphQL, temporary gRPC servers and sockets.
+External provider responses in isolated tests can be simulated. The new live
+harness uses disposable QA identities and demo funds, then exercises deposit
+approval/settlement/reversal, all rejection terminal states, wallet freeze,
+checkout/payment/shipping/completion/refund, password recovery, authenticator,
+email/SMS factors, recovery codes, session revocation, CMS publication, review
+moderation, GraphQL presets and notification push. It does not disable throttles.
 
 ## Defects corrected
 
@@ -43,6 +45,7 @@ cd backend
 PYTHONPATH=../scripts uv run pytest -p http_coverage_plugin -q --disable-warnings
 cd ..
 python3 scripts/verify_live.py
+python3 scripts/verify_domain_flows.py
 python3 scripts/verification_report.py
 cd app
 flutter analyze

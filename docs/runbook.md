@@ -86,11 +86,13 @@ The Flutter client stores the bearer/refresh pair in local browser storage for t
 
 ## Package workspace and operators
 
-Open the header grid menu → **Store tools & integrations**. These are live forms,
-not documentation links. Content and Files have dedicated readers/libraries;
-the other action forms derive field types, required values and enums from the
-running API contract. All published REST feature groups are reachable. Use a
-result's identifier in the next action to edit, read, delete or continue a challenge.
+Open the header grid menu → **Store tools & integrations**. Its 20 sections
+provide dedicated content, files, security, social accounts, wallet, community,
+rewards, notification, webhook, flag, audit, discovery and operator workflows.
+Catalogue and content studios show live records with preview/publication actions;
+complex configuration opens the package's model-aware Django editor. GraphQL and
+WebSocket inspectors supplement real account/conversation flows; they are not
+substitutes for domain UI. See [feature parity](feature-parity.md).
 
 - `shopper@example.test`: shopping, rewards, files, private conversations.
 - `member@example.test`: another real member for groups, direct messages and leaderboard examples.

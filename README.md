@@ -1,6 +1,6 @@
 # Storefront Demo
 
-A Flutter Web showcase for the published [`django-ninja-starter`](https://pypi.org/project/django-ninja-starter/) project generator. The generated Django backend enables every feature group in the package; the storefront and customer account call the real package REST APIs, while the feature gallery documents the wider package.
+A Flutter Web showcase for the published [`django-ninja-starter`](https://pypi.org/project/django-ninja-starter/) project generator. The generated Django backend enables every feature group in the package; the storefront and customer account call the real package REST APIs, with dedicated customer and operator journeys for the wider package. See [feature parity](docs/feature-parity.md) for the UI map and verification boundaries.
 
 ## Project layout
 
