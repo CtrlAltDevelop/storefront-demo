@@ -412,6 +412,12 @@ class Command(BaseCommand):
         self._seed_webhooks(shopper)
         self._seed_audit(shopper, seeded_products[0])
         self._seed_extended_scenarios(shopper, agent)
+        # The generated sitemap points at the demo's real Flutter page routes.
+        # Preserve an editor's explicitly configured non-demo canonical URL.
+        for page in CmsPage.objects.all():
+            if not page.og_url or "example.test" in page.og_url:
+                page.og_url = f"http://localhost:5173/stories/{page.slug}"
+                page.save()
 
         self.stdout.write(
             self.style.SUCCESS(
@@ -579,9 +585,9 @@ class Command(BaseCommand):
                 "og_title": {"en-us": "The Edit — Storefront Demo"},
                 "og_description": {"en-us": "Explore the django-ninja-starter showcase."},
                 "og_image": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85",
-                "og_url": "https://example.test",
+                "og_url": "http://localhost:5173/",
                 "sitemap_enabled": True,
-                "sitemap_base_url": "https://example.test",
+                "sitemap_base_url": "http://localhost:5173/stories",
                 "contact": {"email": "hello@example.test"},
                 "social_links": [{"label": "Instagram", "url": "https://example.test/social"}],
                 "extra": {"demo": True, "package": "django-ninja-starter"},
@@ -661,7 +667,7 @@ class Command(BaseCommand):
                 "repeats_yearly": True,
                 "remind_days_before": 7,
                 "notes": "Refresh featured products and the homepage collection.",
-                "url": "https://example.test/admin",
+                "url": "http://localhost:8000/admin/",
                 "is_active": True,
             },
         )

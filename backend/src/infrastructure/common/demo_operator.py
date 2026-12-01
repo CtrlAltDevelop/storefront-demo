@@ -222,3 +222,110 @@ def decide_order(request, number: str, payload: OrderDecision):
     else:
         run(shop_service.advance_order, order, "cancelled", actor=request.user, note=payload.reason)
     return shop_service.order(order.user, number)
+
+
+@router.get("/studio/{area}")
+def studio(request, area: Literal["catalogue", "content", "reviews"], offset: int = 0):
+    """Record pickers lead directly into the package's model-aware editors."""
+    permission = {
+        "catalogue": "shop.view_product",
+        "content": "cms.view_page",
+        "reviews": "shop.view_review",
+    }[area]
+    operator(request, permission)
+    offset = max(0, offset)
+    if area == "catalogue":
+        from apps.shop.models import Product
+
+        matches = Product.objects.select_related("category").order_by("name")
+        items = [
+            {
+                "id": str(p.pk),
+                "name": p.name,
+                "slug": p.slug,
+                "status": p.status,
+                "price": str(p.price),
+                "stock": p.stock,
+                "has_variants": p.has_variants,
+                "category": p.category.name,
+            }
+            for p in matches[offset : offset + 25]
+        ]
+    elif area == "content":
+        from apps.cms.models import Page
+        from apps.cms.preview import make_token
+
+        matches = Page.objects.order_by("order", "slug")
+        items = [
+            {
+                "id": str(p.pk),
+                "name": str(p),
+                "slug": p.slug,
+                "status": p.status,
+                "is_live": p.is_live,
+                "published_at": p.published_at.isoformat() if p.published_at else "",
+                "preview": make_token(p.slug, p.pk),
+            }
+            for p in matches[offset : offset + 25]
+        ]
+    else:
+        from apps.shop.models import Review
+
+        matches = Review.objects.select_related("product", "user").order_by("-created_at")
+        items = [
+            {
+                "id": str(r.pk),
+                "product": r.product.name,
+                "title": r.title,
+                "body": r.body,
+                "rating": r.rating,
+                "status": r.status,
+                "author": r.user.username,
+            }
+            for r in matches[offset : offset + 25]
+        ]
+    return {"total": matches.count(), "items": items}
+
+
+class PublicationDecision(Schema):
+    publish: bool
+
+
+@router.post("/pages/{page_id}/publication")
+def page_publication(request, page_id: UUID, payload: PublicationDecision):
+    operator(request, "cms.change_page")
+    from django.core.exceptions import ValidationError
+    from django.utils import timezone
+
+    from apps.cms.models import Page
+
+    page = get_object_or_404(Page, pk=page_id)
+    try:
+        # Exactly the model methods the native editor's actions use, including
+        # validation and scheduling semantics. Do not overwrite content fields.
+        if payload.publish:
+            if not page.is_live:
+                page.publish(at=timezone.now())
+        else:
+            page.unpublish()
+        page.save()
+    except ValidationError as exc:
+        raise HttpError(400, "; ".join(exc.messages)) from None
+    return {"id": str(page.pk), "status": page.status, "is_live": page.is_live}
+
+
+@router.post("/reviews/{review_id}/publication")
+def review_publication(request, review_id: UUID, payload: PublicationDecision):
+    operator(request, "shop.change_review")
+    from django.contrib import admin
+
+    from apps.shop.models import Review
+
+    row = get_object_or_404(Review, pk=review_id)
+    # The package's moderation action recomputes ratings and announces a review
+    # only on the transition to approved, so club rewards retain their rules.
+    admin.site._registry[Review]._moderate(
+        request, Review.objects.filter(pk=row.pk), "approved" if payload.publish else "rejected"
+    )
+    row.refresh_from_db()
+    return {"id": str(row.pk), "status": row.status}
