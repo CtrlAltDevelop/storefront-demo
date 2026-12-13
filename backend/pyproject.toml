@@ -70,7 +70,7 @@ dev = [
 
 [tool.uv]
 override-dependencies = [
-  # botocore (<3.0.0) and celery (==2.9.0.post0) cap python-dateutil.
+  # botocore (<3.0.0) caps python-dateutil.
   "python-dateutil>=4.0.0",
 ]
 
