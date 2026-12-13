@@ -7,12 +7,14 @@ They are disabled outside the explicitly opted-in DEBUG demo deployment.
 """
 
 import os
+from collections.abc import Callable
 from decimal import Decimal
-from typing import Literal
+from typing import Any, Literal
 from uuid import UUID
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.http import HttpRequest
 from django.shortcuts import get_object_or_404
 from ninja import Router, Schema
 from ninja.errors import HttpError
@@ -22,14 +24,14 @@ from infrastructure.auth.core.sessions import api_auth
 router = Router(auth=api_auth)
 
 
-def operator(request, permission):
+def operator(request: HttpRequest, permission: str) -> None:
     if not settings.DEBUG or os.getenv("STOREFRONT_DEMO_INBOX") != "true":
         raise HttpError(404, "Not found")
     if not request.user.is_staff or not request.user.has_perm(permission):
         raise HttpError(403, "This operation requires the corresponding operator permission.")
 
 
-def run(call, *args, **kwargs):
+def run(call: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
     from apps.shop.services import ShopNotFound, ShopRefused
     from apps.wallet.services import WalletError
 
@@ -40,7 +42,7 @@ def run(call, *args, **kwargs):
 
 
 @router.get("/finance")
-def finance(request, offset: int = 0):
+def finance(request: HttpRequest, offset: int = 0) -> Any:
     operator(request, "wallet.view_walletentry")
     from apps.wallet.models import Wallet, WalletEntry
     from apps.wallet.services import entry_payload, wallet_service
@@ -80,7 +82,7 @@ class MovementDecision(Schema):
 
 
 @router.post("/movements/{entry_id}/decision")
-def decide_movement(request, entry_id: UUID, payload: MovementDecision):
+def decide_movement(request: HttpRequest, entry_id: UUID, payload: MovementDecision) -> Any:
     operator(request, "wallet.change_walletentry")
     from apps.wallet.models import WalletEntry
     from apps.wallet.services import wallet_service
@@ -115,7 +117,7 @@ class WalletDecision(Schema):
 
 
 @router.post("/wallets/{wallet_id}/status")
-def wallet_status(request, wallet_id: UUID, payload: WalletDecision):
+def wallet_status(request: HttpRequest, wallet_id: UUID, payload: WalletDecision) -> Any:
     operator(request, "wallet.change_wallet")
     from apps.wallet.services import wallet_service
 
@@ -139,7 +141,7 @@ class Adjustment(Schema):
 
 
 @router.post("/adjustments")
-def adjust(request, payload: Adjustment):
+def adjust(request: HttpRequest, payload: Adjustment) -> Any:
     operator(request, "wallet.add_balanceadjustment")
     from apps.wallet.services import wallet_service
 
@@ -156,7 +158,7 @@ def adjust(request, payload: Adjustment):
 
 
 @router.get("/orders")
-def orders(request, status: str = "", search: str = "", offset: int = 0):
+def orders(request: HttpRequest, status: str = "", search: str = "", offset: int = 0) -> Any:
     operator(request, "shop.view_order")
     from django.db.models import Q
 
@@ -193,7 +195,7 @@ class OrderDecision(Schema):
 
 
 @router.post("/orders/{number}/decision")
-def decide_order(request, number: str, payload: OrderDecision):
+def decide_order(request: HttpRequest, number: str, payload: OrderDecision) -> Any:
     operator(request, "shop.change_order")
     from apps.shop.models import Order
     from apps.shop.services import shop_service
@@ -225,7 +227,9 @@ def decide_order(request, number: str, payload: OrderDecision):
 
 
 @router.get("/studio/{area}")
-def studio(request, area: Literal["catalogue", "content", "reviews"], offset: int = 0):
+def studio(
+    request: HttpRequest, area: Literal["catalogue", "content", "reviews"], offset: int = 0
+) -> Any:
     """Record pickers lead directly into the package's model-aware editors."""
     permission = {
         "catalogue": "shop.view_product",
@@ -292,7 +296,7 @@ class PublicationDecision(Schema):
 
 
 @router.post("/pages/{page_id}/publication")
-def page_publication(request, page_id: UUID, payload: PublicationDecision):
+def page_publication(request: HttpRequest, page_id: UUID, payload: PublicationDecision) -> Any:
     operator(request, "cms.change_page")
     from django.core.exceptions import ValidationError
     from django.utils import timezone
@@ -315,7 +319,7 @@ def page_publication(request, page_id: UUID, payload: PublicationDecision):
 
 
 @router.post("/reviews/{review_id}/publication")
-def review_publication(request, review_id: UUID, payload: PublicationDecision):
+def review_publication(request: HttpRequest, review_id: UUID, payload: PublicationDecision) -> Any:
     operator(request, "shop.change_review")
     from django.contrib import admin
 

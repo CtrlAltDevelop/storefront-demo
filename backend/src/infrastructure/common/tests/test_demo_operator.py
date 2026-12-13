@@ -2,6 +2,7 @@
 
 import pytest
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import AbstractBaseUser
 from django.test import Client, RequestFactory, override_settings
 
 from infrastructure.auth.core.sessions import issue_credentials
@@ -10,13 +11,13 @@ pytestmark = pytest.mark.django_db
 BASE = "/api/v1/demo/operator"
 
 
-def auth(user):
+def auth(user: AbstractBaseUser) -> dict[str, str]:
     token = issue_credentials(RequestFactory().post("/"), user, method="password").access_token
     return {"HTTP_AUTHORIZATION": f"Bearer {token}"}
 
 
 @pytest.fixture
-def people():
+def people() -> tuple[AbstractBaseUser, AbstractBaseUser]:
     model = get_user_model()
     return (
         model.objects.create_user(username="buyer"),
@@ -26,7 +27,9 @@ def people():
     )
 
 
-def test_operator_adapter_is_opt_in_and_permission_checked(people, monkeypatch):
+def test_operator_adapter_is_opt_in_and_permission_checked(
+    people: tuple[AbstractBaseUser, AbstractBaseUser], monkeypatch: pytest.MonkeyPatch
+) -> None:
     buyer, operator = people
     client = Client()
     monkeypatch.setenv("STOREFRONT_DEMO_INBOX", "true")
@@ -40,7 +43,9 @@ def test_operator_adapter_is_opt_in_and_permission_checked(people, monkeypatch):
         assert client.get(BASE + "/finance", **auth(operator)).status_code == 404
 
 
-def test_adjust_review_settle_reverse_and_status(people, monkeypatch):
+def test_adjust_review_settle_reverse_and_status(
+    people: tuple[AbstractBaseUser, AbstractBaseUser], monkeypatch: pytest.MonkeyPatch
+) -> None:
     from apps.wallet.services import wallet_service
 
     buyer, operator = people
@@ -95,7 +100,9 @@ def test_adjust_review_settle_reverse_and_status(people, monkeypatch):
         assert response.status_code == 409
 
 
-def test_customer_cannot_write_operator_actions(people, monkeypatch):
+def test_customer_cannot_write_operator_actions(
+    people: tuple[AbstractBaseUser, AbstractBaseUser], monkeypatch: pytest.MonkeyPatch
+) -> None:
     buyer, _ = people
     monkeypatch.setenv("STOREFRONT_DEMO_INBOX", "true")
     with override_settings(DEBUG=True):
@@ -114,7 +121,9 @@ def test_customer_cannot_write_operator_actions(people, monkeypatch):
         assert response.status_code == 403
 
 
-def test_session_list_identifies_the_authenticated_device(people):
+def test_session_list_identifies_the_authenticated_device(
+    people: tuple[AbstractBaseUser, AbstractBaseUser],
+) -> None:
     """Ending another device must leave this request's credential usable."""
     buyer, _ = people
     other = issue_credentials(RequestFactory().post("/"), buyer, method="password")
@@ -129,7 +138,9 @@ def test_session_list_identifies_the_authenticated_device(people):
     assert client.get("/api/v1/users/me", **headers).status_code == 200
 
 
-def test_editorial_publication_and_draft_preview(people, monkeypatch):
+def test_editorial_publication_and_draft_preview(
+    people: tuple[AbstractBaseUser, AbstractBaseUser], monkeypatch: pytest.MonkeyPatch
+) -> None:
     from apps.cms.models import Page
 
     buyer, operator = people
@@ -159,7 +170,9 @@ def test_editorial_publication_and_draft_preview(people, monkeypatch):
             assert client.get("/api/v1/cms/pages/qa-draft").status_code == expected
 
 
-def test_review_publication_recomputes_product_ratings(people, monkeypatch):
+def test_review_publication_recomputes_product_ratings(
+    people: tuple[AbstractBaseUser, AbstractBaseUser], monkeypatch: pytest.MonkeyPatch
+) -> None:
     from apps.shop.models import Category, Product, Review
 
     buyer, operator = people
