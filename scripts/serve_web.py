@@ -2,6 +2,7 @@
 
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -9,6 +10,13 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(
             *args, directory=str(Path(__file__).resolve().parents[1] / "app/build/web"), **kwargs
         )
+
+    def do_GET(self):
+        # Editorial URLs belong to Flutter's router. Missing static assets must
+        # still return 404, so only the explicit story route uses the SPA shell.
+        if urlsplit(self.path).path.startswith("/stories/"):
+            self.path = "/index.html"
+        super().do_GET()
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store, max-age=0")

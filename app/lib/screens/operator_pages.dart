@@ -5,6 +5,7 @@ import '../data/store_api.dart';
 import '../design/store_design.dart';
 import 'commerce.dart';
 import 'feature_pages.dart' show fieldName;
+import 'package_workspace.dart' show ContentBrowser;
 
 /// The role gate is presentation only. Every request is independently authorised
 /// by the package or the explicit demo adapter on the server.
@@ -1082,3 +1083,222 @@ class ClubStudio extends StatelessWidget {
 String displayAmount(dynamic amount, dynamic currency) => currency == 'IRR'
     ? money(amount)
     : '${numeric(amount).toStringAsFixed(2)} $currency';
+
+/// Editors own their domain validation and complex inline forms. The studio
+/// gives operators live record selection, publication and preview journeys,
+/// then enters the exact package editor rather than an API request builder.
+class EditorialStudio extends StatefulWidget {
+  const EditorialStudio({super.key, required this.api, required this.area});
+  final StoreApi api;
+  final String area;
+  @override
+  State<EditorialStudio> createState() => _EditorialStudioState();
+}
+
+class _EditorialStudioState extends State<EditorialStudio> {
+  int offset = 0;
+  @override
+  Widget build(BuildContext context) => OperatorGate(
+    api: widget.api,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        heading(
+          widget.area == 'content'
+              ? 'Publishing studio'
+              : widget.area == 'reviews'
+              ? 'Review moderation'
+              : 'Catalogue studio',
+          widget.area == 'content'
+              ? 'Preview drafts, publish pages and open their translated content in the editor.'
+              : widget.area == 'reviews'
+              ? 'Publish or reject reviews. Product ratings and club events follow the package moderation action.'
+              : 'Select a product to edit its attributes, variations, offers and imagery.',
+        ),
+        if (widget.area != 'reviews')
+          ActionButton(
+            label: widget.area == 'content'
+                ? 'Create a page'
+                : 'Create a product',
+            action: () async {
+              await launchUrl(
+                Uri.parse(
+                  '${StoreApi.baseUrl}/admin/${widget.area == 'content' ? 'cms/page' : 'shop/product'}/add/',
+                ),
+                webOnlyWindowName: '_blank',
+              );
+            },
+          ),
+        const SizedBox(height: 16),
+        LiveView(
+          key: ValueKey('${widget.area}/$offset'),
+          load: () => widget.api.request(
+            'GET',
+            'demo/operator/studio/${widget.area}',
+            query: {'offset': '$offset'},
+          ),
+          builder: (data, refresh) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('${data['total']} records'),
+              for (final row in rows(data))
+                panel(
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${row['name'] ?? row['title']}',
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      if (widget.area == 'catalogue')
+                        Text(
+                          '${row['category']} · ${money(row['price'])} · ${row['stock'] ?? 'Variant'} in stock',
+                        ),
+                      if (widget.area == 'content')
+                        Text(
+                          row['is_live'] == true
+                              ? 'Published and visible'
+                              : row['status'] == 'published'
+                              ? 'Scheduled for ${row['published_at']}'
+                              : 'Draft · only visible with a preview',
+                        ),
+                      if (widget.area == 'reviews') ...[
+                        Text(
+                          '${row['product']} · ${row['rating']} of 5 · ${row['author']}',
+                        ),
+                        Text('${row['body']}'),
+                      ],
+                      const SizedBox(height: 12),
+                      StatusBadge(
+                        label: fieldName('${row['status']}'),
+                        status: '${row['status']}',
+                      ),
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 12,
+                        runSpacing: 12,
+                        children: [
+                          if (widget.area != 'reviews')
+                            ActionButton(
+                              label: widget.area == 'content'
+                                  ? 'Edit translated content'
+                                  : 'Edit product & variants',
+                              secondary: true,
+                              action: () async {
+                                await launchUrl(
+                                  Uri.parse(
+                                    '${StoreApi.baseUrl}/admin/${widget.area == 'content' ? 'cms/page' : 'shop/product'}/${row['id']}/change/',
+                                  ),
+                                  webOnlyWindowName: '_blank',
+                                );
+                              },
+                            ),
+                          if (widget.area == 'content')
+                            ActionButton(
+                              label: 'Preview this page',
+                              secondary: true,
+                              action: () async {
+                                await Navigator.push(
+                                  context,
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => Scaffold(
+                                      appBar: AppBar(
+                                        title: const Text('Editorial preview'),
+                                      ),
+                                      body: SingleChildScrollView(
+                                        padding: const EdgeInsets.all(24),
+                                        child: ContentBrowser(
+                                          api: widget.api,
+                                          initialPage: '${row['slug']}',
+                                          preview: '${row['preview']}',
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                );
+                                refresh();
+                              },
+                            ),
+                          if (widget.area == 'catalogue' &&
+                              row['status'] == 'active')
+                            ActionButton(
+                              label: 'View in store',
+                              secondary: true,
+                              action: () async {
+                                await Navigator.push(
+                                  context,
+                                  MaterialPageRoute<void>(
+                                    builder: (_) => ProductScreen(
+                                      api: widget.api,
+                                      slug: '${row['slug']}',
+                                      ensureLogin: () async =>
+                                          widget.api.token != null,
+                                      onCartChanged: () {},
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          if (widget.area == 'content' ||
+                              widget.area == 'reviews')
+                            ActionButton(
+                              label:
+                                  row[widget.area == 'content'
+                                          ? 'is_live'
+                                          : 'status'] ==
+                                      (widget.area == 'content'
+                                          ? true
+                                          : 'approved')
+                                  ? (widget.area == 'content'
+                                        ? 'Move back to draft'
+                                        : 'Reject review')
+                                  : 'Publish now',
+                              action: () async {
+                                await widget.api.request(
+                                  'POST',
+                                  'demo/operator/${widget.area == 'content' ? 'pages' : 'reviews'}/${row['id']}/publication',
+                                  body: {
+                                    'publish': widget.area == 'content'
+                                        ? row['is_live'] != true
+                                        : row['status'] != 'approved',
+                                  },
+                                );
+                                refresh();
+                              },
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              Wrap(
+                spacing: 12,
+                children: [
+                  if (offset > 0)
+                    TextButton(
+                      onPressed: () => setState(() => offset -= 25),
+                      child: const Text('Previous'),
+                    ),
+                  if (offset + 25 < (data['total'] as num))
+                    TextButton(
+                      onPressed: () => setState(() => offset += 25),
+                      child: const Text('Next'),
+                    ),
+                  TextButton(
+                    onPressed: refresh,
+                    child: const Text('Refresh records'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        if (widget.area != 'reviews')
+          EditorialLinks(area: widget.area == 'content' ? 'cms' : 'shop'),
+      ],
+    ),
+  );
+}

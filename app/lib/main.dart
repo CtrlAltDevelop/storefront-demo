@@ -7,8 +7,13 @@ import 'models/store_product.dart';
 import 'screens/commerce.dart';
 import 'screens/package_workspace.dart';
 import 'screens/feature_pages.dart';
+import 'screens/catalogue_search.dart';
+import 'platform/browser_bridge.dart';
 
-void main() => runApp(const StorefrontApp());
+void main() {
+  configureBrowserRouting();
+  runApp(const StorefrontApp());
+}
 
 class StorefrontApp extends StatelessWidget {
   const StorefrontApp({super.key});
@@ -612,6 +617,22 @@ class _StoreShellState extends State<StoreShell> {
           ],
         ),
         const SizedBox(height: 18),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            icon: const Icon(Icons.tune),
+            label: const Text('All filters & makers'),
+            onPressed: () async {
+              await Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => CatalogueSearch(api: _api),
+                ),
+              );
+              _sessionChanged();
+            },
+          ),
+        ),
         _CategoryRow(
           categories: _categories,
           selected: _selectedCategory,

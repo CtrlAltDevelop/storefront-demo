@@ -24,15 +24,15 @@ requires-python = ">=3.12"
 # opens. Each is imported only by the module its feature loads, so leaving an
 # extra out costs nothing until something actually reaches for it.
 dependencies = [
-  "cryptography>=45,<51",
-  "Django>=5.2,<7.0",
+  "cryptography>=51.0.1,<52",
+  "Django>=6.1.4,<7.0",
   "django-cors-headers>=4.7,<5.0",
   "django-ninja>=1.4,<2.0",
   "django-socio-grpc>=0.25,<1.0",
   "django-unfold>=0.104,<1.0",
   "PyJWT>=2.10,<3.0",
   "python-dotenv>=1.1,<2.0",
-  "strawberry-graphql-django>=0.88,<1.0",
+  "strawberry-graphql-django>=0.99.2,<1.0",
 ]
 
 [project.optional-dependencies]
@@ -43,13 +43,13 @@ oauth = ["httpx>=0.28,<1.0"]
 # The challenge store that survives a restart and reaches every worker.
 redis = ["redis>=5.0,<9.0"]
 # Authenticator-app second factors.
-totp = ["pyotp>=2.9,<3.0"]
+totp = ["pyotp>=2.12.5,<3.0"]
 # An ASGI server and a WebSocket protocol implementation, for the notification
 # socket. `runserver` is WSGI and will not serve it, and uvicorn on its own
 # speaks no WebSocket -- it needs one of these alongside it. `watchfiles` is what
 # lets `make serve --reload` notice a changed template: uvicorn's own reloader
 # watches Python files and refuses `--reload-include` without it.
-asgi = ["uvicorn>=0.52,<1.0", "watchfiles>=1.0,<2.0", "websockets>=15,<18"]
+asgi = ["uvicorn>=0.56,<1.0", "watchfiles>=1.0,<2.0", "websockets>=15,<18"]
 all = ["storefront-demo[oauth,redis,totp,asgi]"]
 dev = [
   "storefront-demo[all]",
@@ -61,11 +61,17 @@ dev = [
   # protoc's output carries its version and `protos --check` compares bytes, so
   # the committed stubs only match when everyone generates with this release.
   # Bump it together with a `manage.py protos` run.
-  "grpcio-tools==1.84.0",
+  "grpcio-tools==1.86.0",
   "pytest>=8.3",
   "pytest-cov>=6.0",
   "pytest-django>=4.11",
-  "ruff>=0.11",
+  "ruff>=0.17.7",
+]
+
+[tool.uv]
+override-dependencies = [
+  # botocore (<3.0.0) caps python-dateutil.
+  "python-dateutil>=4.0.0",
 ]
 
 [tool.setuptools.packages.find]

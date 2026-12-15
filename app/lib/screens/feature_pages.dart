@@ -403,13 +403,17 @@ class AuditTimeline extends StatefulWidget {
 }
 
 class _AuditTimelineState extends State<AuditTimeline> {
-  final actor = TextEditingController(), target = TextEditingController();
+  final actor = TextEditingController(),
+      target = TextEditingController(),
+      targetId = TextEditingController();
+  DateTimeRange? dates;
   int offset = 0;
   String filter = '';
   @override
   void dispose() {
     actor.dispose();
     target.dispose();
+    targetId.dispose();
     super.dispose();
   }
 
@@ -430,12 +434,45 @@ class _AuditTimelineState extends State<AuditTimeline> {
               decoration: const InputDecoration(labelText: 'Target model'),
             ),
             const SizedBox(height: 12),
+            TextField(
+              controller: targetId,
+              decoration: const InputDecoration(labelText: 'Target record ID'),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 12,
+              children: [
+                TextButton.icon(
+                  icon: const Icon(Icons.date_range),
+                  label: Text(
+                    dates == null
+                        ? 'Choose date range'
+                        : '${day(dates!.start)} — ${day(dates!.end)}',
+                  ),
+                  onPressed: () async {
+                    final value = await showDateRangePicker(
+                      context: context,
+                      firstDate: DateTime(2020),
+                      lastDate: DateTime.now().add(const Duration(days: 1)),
+                      initialDateRange: dates,
+                    );
+                    if (value != null) setState(() => dates = value);
+                  },
+                ),
+                if (dates != null)
+                  TextButton(
+                    onPressed: () => setState(() => dates = null),
+                    child: const Text('Clear dates'),
+                  ),
+              ],
+            ),
             ActionButton(
               label: 'Filter audit history',
               action: () async {
                 setState(() {
                   offset = 0;
-                  filter = '${actor.text}/${target.text}';
+                  filter =
+                      '${actor.text}/${target.text}/${targetId.text}/${dates?.start}/${dates?.end}';
                 });
               },
             ),
@@ -451,6 +488,14 @@ class _AuditTimelineState extends State<AuditTimeline> {
             'limit': '25',
             'offset': '$offset',
             if (actor.text.trim().isNotEmpty) 'actor_id': actor.text.trim(),
+            if (targetId.text.trim().isNotEmpty)
+              'target_id': targetId.text.trim(),
+            if (dates != null) 'since': dates!.start.toUtc().toIso8601String(),
+            if (dates != null)
+              'until': dates!.end
+                  .add(const Duration(days: 1))
+                  .toUtc()
+                  .toIso8601String(),
             if (target.text.trim().isNotEmpty)
               'target_model': target.text.trim(),
           },
@@ -860,7 +905,9 @@ class _WalletHistoryState extends State<WalletHistory> {
   );
 }
 
-String fieldName(String value) => value.isEmpty
+String fieldName(String value) => value == 'github'
+    ? 'GitHub'
+    : value.isEmpty
     ? ''
     : value[0].toUpperCase() + value.substring(1).replaceAll('_', ' ');
 
@@ -1686,7 +1733,7 @@ class _GatewayDepositsState extends State<GatewayDeposits> {
   final amount = TextEditingController();
   String? method, currency;
   dynamic quote, payment;
-  String? quotedInput, reference;
+  String? quotedInput, reference, referenceInput;
   @override
   void dispose() {
     amount.dispose();
@@ -1824,8 +1871,11 @@ class _GatewayDepositsState extends State<GatewayDeposits> {
                       'Review the current fees before continuing.',
                     );
                   }
-                  reference ??=
-                      'hosted-${DateTime.now().microsecondsSinceEpoch}';
+                  if (referenceInput != signature()) {
+                    referenceInput = signature();
+                    reference =
+                        'hosted-${DateTime.now().microsecondsSinceEpoch}';
+                  }
                   final value = await widget.api.request(
                     'POST',
                     'wallet/gateways/$method/deposits',
@@ -1935,5 +1985,129 @@ class GatewayReturnStatus extends StatelessWidget {
         ],
       ),
     ),
+  );
+}
+
+class ProfileEditor extends StatefulWidget {
+  const ProfileEditor({super.key, required this.api, required this.profile});
+  final StoreApi api;
+  final Map<String, dynamic> profile;
+  @override
+  State<ProfileEditor> createState() => _ProfileEditorState();
+}
+
+class _ProfileEditorState extends State<ProfileEditor>
+    with DialogFeedback<ProfileEditor> {
+  late final fields = {
+    for (final key in [
+      'display_name',
+      'avatar_url',
+      'bio',
+      'locale',
+      'timezone',
+    ])
+      key: TextEditingController(text: '${widget.profile[key] ?? ''}'),
+  };
+  late bool marketing = widget.profile['marketing_opt_in'] == true;
+  late DateTime? birthday = DateTime.tryParse(
+    '${widget.profile['date_of_birth'] ?? ''}',
+  );
+  @override
+  void dispose() {
+    for (final field in fields.values) {
+      field.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('Your profile'),
+    content: SizedBox(
+      width: 480,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ?dialogError,
+            for (final field in fields.entries) ...[
+              TextField(
+                controller: field.value,
+                maxLines: field.key == 'bio' ? 3 : 1,
+                decoration: InputDecoration(
+                  labelText: {
+                    'display_name': 'Display name',
+                    'avatar_url': 'Avatar image URL',
+                    'bio': 'A little about you',
+                    'locale': 'Preferred locale',
+                    'timezone': 'Time zone',
+                  }[field.key],
+                ),
+              ),
+              const SizedBox(height: 16),
+            ],
+            Wrap(
+              spacing: 12,
+              children: [
+                TextButton.icon(
+                  icon: const Icon(Icons.calendar_today_outlined),
+                  label: Text(
+                    birthday == null
+                        ? 'Add date of birth'
+                        : day(birthday!.toIso8601String()),
+                  ),
+                  onPressed: () async {
+                    final date = await showDatePicker(
+                      context: context,
+                      initialDate: birthday ?? DateTime(1995),
+                      firstDate: DateTime(1900),
+                      lastDate: DateTime.now(),
+                    );
+                    if (date != null) setState(() => birthday = date);
+                  },
+                ),
+                if (birthday != null)
+                  TextButton(
+                    onPressed: () => setState(() => birthday = null),
+                    child: const Text('Clear birthday'),
+                  ),
+              ],
+            ),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Send me news and collection updates'),
+              value: marketing,
+              onChanged: (value) => setState(() => marketing = value ?? false),
+            ),
+          ],
+        ),
+      ),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('Cancel'),
+      ),
+      ActionButton(
+        label: 'Save profile',
+        onError: reportError,
+        action: () async {
+          await widget.api.request(
+            'PATCH',
+            'users/me/profile',
+            body: {
+              for (final field in fields.entries)
+                field.key: field.value.text.trim(),
+              'date_of_birth': birthday == null
+                  ? ''
+                  : day(birthday!.toIso8601String()),
+              'marketing_opt_in': marketing,
+            },
+          );
+          if (context.mounted) Navigator.pop(context);
+        },
+      ),
+    ],
   );
 }

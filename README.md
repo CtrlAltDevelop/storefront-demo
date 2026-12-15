@@ -1,6 +1,8 @@
 # Storefront Demo
 
-A Flutter Web showcase for the published [`django-ninja-starter`](https://pypi.org/project/django-ninja-starter/) project generator. The generated Django backend enables every feature group in the package; the storefront and customer account call the real package REST APIs, while the feature gallery documents the wider package.
+A Flutter Web showcase for the published [`django-ninja-starter`](https://pypi.org/project/django-ninja-starter/) project generator. The generated Django backend enables every feature group in the package; the storefront and customer account call the real package REST APIs, with dedicated customer and operator journeys for the wider package. See [feature parity](docs/feature-parity.md) for the UI map and verification boundaries.
+
+**Live demo:** <https://ctrlaltdevelop.github.io/storefront-demo/>. The hosted build is static, so unless a backend is configured it opens in a clearly labelled *API offline* preview mode with a sample catalogue. Run the backend locally (below) for the full, live feature set. To point a published build at a hosted backend, set the repository variable `API_BASE_URL`; locally, pass `--dart-define=API_BASE_URL=...` to `flutter build web`.
 
 ## Project layout
 
@@ -55,3 +57,7 @@ The local `.env` contains fake provider credentials and demo-only payment secret
 The Flutter app uses REST for the interactive storefront. The generated backend also exposes the transports and schemas provided by the package; the feature guide documents where each is enabled and what external configuration it needs.
 
 For the package's full feature inventory and the choices this demo makes, read [the package guide](docs/package-guide.md). For setup and operational details, read [the runbook](docs/runbook.md).
+
+## License
+
+[MIT](LICENSE)

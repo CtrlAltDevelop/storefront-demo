@@ -1,6 +1,7 @@
 from decimal import Decimal
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import AbstractBaseUser
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.core.management.base import BaseCommand
@@ -412,6 +413,12 @@ class Command(BaseCommand):
         self._seed_webhooks(shopper)
         self._seed_audit(shopper, seeded_products[0])
         self._seed_extended_scenarios(shopper, agent)
+        # The generated sitemap points at the demo's real Flutter page routes.
+        # Preserve an editor's explicitly configured non-demo canonical URL.
+        for page in CmsPage.objects.all():
+            if not page.og_url or "example.test" in page.og_url:
+                page.og_url = f"http://localhost:5173/stories/{page.slug}"
+                page.save()
 
         self.stdout.write(
             self.style.SUCCESS(
@@ -423,7 +430,7 @@ class Command(BaseCommand):
             )
         )
 
-    def _ensure_agent(self):
+    def _ensure_agent(self) -> AbstractBaseUser:
         User = get_user_model()
         agent, _ = User.objects.get_or_create(
             username="agent@example.test",
@@ -436,7 +443,9 @@ class Command(BaseCommand):
         agent.save()
         return agent
 
-    def _seed_shop_extras(self, shopper, products, coupon) -> None:
+    def _seed_shop_extras(
+        self, shopper: AbstractBaseUser, products: list[Product], coupon: Coupon
+    ) -> None:
         """Populate the shop's filter, variant, order, payment, invoice, and cart paths."""
         laptop, headphones, _watch, tee, tote, ceramics, lamp = products
         Product.objects.filter(pk__in=(headphones.pk, tee.pk)).update(has_variants=False)
@@ -579,9 +588,9 @@ class Command(BaseCommand):
                 "og_title": {"en-us": "The Edit — Storefront Demo"},
                 "og_description": {"en-us": "Explore the django-ninja-starter showcase."},
                 "og_image": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85",
-                "og_url": "https://example.test",
+                "og_url": "http://localhost:5173/",
                 "sitemap_enabled": True,
-                "sitemap_base_url": "https://example.test",
+                "sitemap_base_url": "http://localhost:5173/stories",
                 "contact": {"email": "hello@example.test"},
                 "social_links": [{"label": "Instagram", "url": "https://example.test/social"}],
                 "extra": {"demo": True, "package": "django-ninja-starter"},
@@ -661,12 +670,12 @@ class Command(BaseCommand):
                 "repeats_yearly": True,
                 "remind_days_before": 7,
                 "notes": "Refresh featured products and the homepage collection.",
-                "url": "https://example.test/admin",
+                "url": "http://localhost:8000/admin/",
                 "is_active": True,
             },
         )
 
-    def _seed_notifications(self, shopper) -> None:
+    def _seed_notifications(self, shopper: AbstractBaseUser) -> None:
         """Create both user-targeted and global notices with their receipt state."""
         for subject, body, level, link in [
             (
@@ -702,7 +711,7 @@ class Command(BaseCommand):
         )
         NotificationReceipt.objects.get_or_create(notification=global_notice, user=shopper)
 
-    def _seed_support(self, shopper, agent) -> None:
+    def _seed_support(self, shopper: AbstractBaseUser, agent: AbstractBaseUser) -> None:
         """Create a staffed ticket with categories, tags, participants, and replies."""
         category, _ = SupportCategory.objects.update_or_create(
             slug="orders-and-delivery",
@@ -785,7 +794,7 @@ class Command(BaseCommand):
             },
         )
 
-    def _seed_wallet(self, shopper) -> None:
+    def _seed_wallet(self, shopper: AbstractBaseUser) -> None:
         """Show configured payment rails, fee rules, a charge, and ledger states."""
         wallet, _ = Wallet.objects.get_or_create(
             user=shopper, currency="IRR", defaults={"status": "active"}
@@ -985,7 +994,7 @@ class Command(BaseCommand):
             },
         )
 
-    def _seed_club(self, shopper) -> None:
+    def _seed_club(self, shopper: AbstractBaseUser) -> None:
         """Create a level ladder, active member, completed mission, and XP award."""
         club, _ = Club.objects.update_or_create(
             slug="the-edit-club",
@@ -1086,7 +1095,7 @@ class Command(BaseCommand):
             },
         )
 
-    def _seed_file(self, shopper) -> None:
+    def _seed_file(self, shopper: AbstractBaseUser) -> None:
         """Write a harmless local example file and register it in the file app."""
         key = "files/demo-catalog-guide.txt"
         content = (
@@ -1107,7 +1116,7 @@ class Command(BaseCommand):
             },
         )
 
-    def _seed_flags(self, shopper) -> None:
+    def _seed_flags(self, shopper: AbstractBaseUser) -> None:
         """Enable representative global flags and a per-account override."""
         for key, description in (
             ("new-checkout", "Show the demo checkout flow."),
@@ -1126,7 +1135,7 @@ class Command(BaseCommand):
                 flag=flag, user=shopper, defaults={"is_enabled": True}
             )
 
-    def _seed_webhooks(self, shopper) -> None:
+    def _seed_webhooks(self, shopper: AbstractBaseUser) -> None:
         """Create a reserved example.test endpoint and an unsent sample delivery."""
         endpoint, _ = WebhookEndpoint.objects.update_or_create(
             owner=shopper,
@@ -1144,7 +1153,7 @@ class Command(BaseCommand):
             defaults={"status": "pending", "attempts": 0, "next_attempt_at": timezone.now()},
         )
 
-    def _seed_audit(self, shopper, product) -> None:
+    def _seed_audit(self, shopper: AbstractBaseUser, product: Product) -> None:
         """Append one audit record without duplicating it on later seed runs."""
         target_model, target_id = product._meta.label_lower, str(product.pk)
         if not AuditEntry.objects.filter(
@@ -1162,7 +1171,7 @@ class Command(BaseCommand):
                 ip="127.0.0.1",
             )
 
-    def _seed_extended_scenarios(self, shopper, agent) -> None:
+    def _seed_extended_scenarios(self, shopper: AbstractBaseUser, agent: AbstractBaseUser) -> None:
         """Populate the customer, editor, operator and community journeys."""
         from apps.club.services import club_service
         from apps.support.services import support_service

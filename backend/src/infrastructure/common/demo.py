@@ -5,8 +5,10 @@ It is deliberately not part of a generated production API.
 """
 
 import os
+from typing import Any
 
 from django.conf import settings
+from django.http import HttpRequest
 from ninja import Router
 from ninja.errors import HttpError
 
@@ -17,7 +19,7 @@ router = Router()
 
 
 @router.get("/inbox", summary="Read local demo email and SMS deliveries")
-def inbox(request):
+def inbox(request: HttpRequest) -> dict[str, Any]:
     if not settings.DEBUG or os.getenv("STOREFRONT_DEMO_INBOX") != "true":
         raise HttpError(404, "Not found")
     from infrastructure.auth.core.delivery import outbox
@@ -36,7 +38,7 @@ def inbox(request):
 
 
 @router.get("/directory", summary="Read the three local demo identities")
-def directory(request):
+def directory(request: HttpRequest) -> dict[str, Any]:
     if not settings.DEBUG or os.getenv("STOREFRONT_DEMO_INBOX") != "true":
         raise HttpError(404, "Not found")
     from django.contrib.auth import get_user_model
@@ -58,7 +60,7 @@ router.add_router("/operator", operator_router)
 
 
 @router.get("/connections")
-def connections(request):
+def connections(request: HttpRequest) -> list[dict[str, Any]]:
     """Show only this account's provider links and non-secret readiness flags."""
     if not settings.DEBUG or os.getenv("STOREFRONT_DEMO_INBOX") != "true":
         raise HttpError(404, "Not found")
@@ -95,7 +97,7 @@ def connections(request):
 
 
 @router.get("/transport-health", auth=api_auth)
-def transport_health(request):
+def transport_health(request: HttpRequest) -> dict[str, Any]:
     """Probe the actual loopback gRPC server; never dial a client-supplied host."""
     if not settings.DEBUG or os.getenv("STOREFRONT_DEMO_INBOX") != "true":
         raise HttpError(404, "Not found")

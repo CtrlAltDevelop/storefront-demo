@@ -27,6 +27,9 @@ feature; everything here is what the features stand on.
 | `POST` | `/api/v1/demo/operator/movements/{entry_id}/decision` | Bearer | Decide Movement |
 | `GET` | `/api/v1/demo/operator/orders` | Bearer | Orders |
 | `POST` | `/api/v1/demo/operator/orders/{number}/decision` | Bearer | Decide Order |
+| `POST` | `/api/v1/demo/operator/pages/{page_id}/publication` | Bearer | Page Publication |
+| `POST` | `/api/v1/demo/operator/reviews/{review_id}/publication` | Bearer | Review Publication |
+| `GET` | `/api/v1/demo/operator/studio/{area}` | Bearer | Studio |
 | `POST` | `/api/v1/demo/operator/wallets/{wallet_id}/status` | Bearer | Wallet Status |
 | `GET` | `/api/v1/demo/transport-health` | Bearer | Transport Health |
 <!-- /generated:routes -->

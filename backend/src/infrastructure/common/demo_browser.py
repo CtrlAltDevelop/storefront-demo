@@ -9,13 +9,13 @@ import json
 import os
 
 from django.conf import settings
-from django.http import Http404, HttpResponse
+from django.http import Http404, HttpRequest, HttpResponse
 from django.middleware.csrf import get_token
 from django.views.decorators.csrf import ensure_csrf_cookie
 
 
 @ensure_csrf_cookie
-def social_return(request):
+def social_return(request: HttpRequest) -> HttpResponse:
     if not settings.DEBUG or os.getenv("STOREFRONT_DEMO_INBOX") != "true":
         raise Http404
     origin = request.GET.get("origin", "http://localhost:5173")

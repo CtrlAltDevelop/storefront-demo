@@ -10,7 +10,7 @@ from apps.webhooks.services import deliver_due
 class Command(BaseCommand):
     help = "Deliver queued demo webhooks until interrupted."
 
-    def handle(self, *args, **options):
+    def handle(self, *args: object, **options: object) -> None:
         self.stdout.write("Webhook delivery worker started.")
         try:
             while True:

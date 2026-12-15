@@ -8,3 +8,5 @@ void openSocial(String url) =>
     throw UnsupportedError('Provider sign-in needs the web app.');
 
 void setPageMetadata(Map<String, dynamic> meta, Map<String, dynamic> jsonLd) {}
+
+void configureBrowserRouting() {}

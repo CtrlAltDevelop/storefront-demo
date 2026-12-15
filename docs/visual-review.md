@@ -65,3 +65,27 @@ OAuth provider and hosted gateway roundtrips still require the previously
 documented sandbox configuration. Their local forms were inspected; external
 provider pages are not covered by this visual review. Django operator pages
 remain package-owned and are separate from the Flutter storefront design.
+
+## Final capability pass — 2026-12-01
+
+Reviewed all 20 dedicated workspace sections on desktop and a 390 × 844 phone
+viewport. Security devices, social readiness, reward levels, audit filters,
+finance review queue, order desk, live support queues, content studio and review
+moderation now use domain screens. Operator and shopper switches invalidate
+private view state. Mobile selectors and action groups wrap inside bounded cards.
+
+Browser actions verified catalogue filtering (Electronics: three products),
+collection/seller navigation, notification unread count updates, order processing,
+support assignment, CMS signed preview and publish/unpublish restoration, current
+session identity, service probes and GraphQL execution. Complex model editors
+remain native Django pages. External provider pages remain outside this review.
+The final CMS navigation fix clears metadata on disposal and ignores late loads.
+Current automated evidence: 30 Flutter tests and 3,022 backend tests pass.
+
+Final browser verification also confirmed direct `/stories/about-the-edit`
+navigation and reload, return to the storefront with cleared metadata, all four
+added account sections and the complete profile dialog. The native operator
+login and Featherbook product editor opened successfully with editable category,
+brand, publication, pricing, stock, image, variant, attribute and seller-offer
+sections. No native catalogue data was changed. Browser console inspection
+reported no captured errors on the reviewed storefront tab.

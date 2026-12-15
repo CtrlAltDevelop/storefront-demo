@@ -1,0 +1,60 @@
+# Builds the Flutter Web showcase and publishes it to GitHub Pages.
+# Pages is static: without a reachable Django backend the app opens in its
+# labelled "API offline" preview mode. Set the repository variable
+# API_BASE_URL (Settings -> Secrets and variables -> Actions -> Variables)
+# to point the published build at a hosted backend.
+
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+      - name: Build web
+        working-directory: app
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
+        run: |
+          flutter pub get
+          args=(--release --base-href "/${GITHUB_REPOSITORY#*/}/")
+          if [ -n "$API_BASE_URL" ]; then args+=(--dart-define="API_BASE_URL=$API_BASE_URL"); fi
+          flutter build web "${args[@]}"
+          # Pages serves 404.html for unknown paths; reuse the app shell.
+          cp build/web/index.html build/web/404.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: app/build/web
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

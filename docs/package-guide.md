@@ -74,7 +74,7 @@ The package stores shop and wallet amounts in the configured ISO currency. This 
 - Fake provider keys cannot authenticate with Google, Apple, Microsoft, or GitHub.
 - Fake payment secrets do not move real money. Hosted gateway credentials must be supplied separately.
 - In-memory challenge and notification brokers are appropriate for a single local process, not multi-worker deployment.
-- The shopping/account pages call the package REST APIs. Store tools supplies typed live forms for the additional published operations, a CMS reader, a file library, WebSocket command streams and a GraphQL workspace. Privileged editorial/settlement workflows use the package operator console. gRPC serves the same feature services on its own port; Flutter Web uses REST/WS rather than pretending a browser can open a native gRPC connection.
+- The shopping/account pages call the package REST APIs. Store tools supplies dedicated domain screens for the additional capabilities, a CMS reader, a file library, notifications, and operator desks. Complex editorial and configuration records open the package’s model-aware operator editor. WebSocket and GraphQL inspectors are supplementary developer tools. See feature-parity.md for the complete UI map. gRPC serves the same feature services on its own port; Flutter Web uses REST/WS rather than pretending a browser can open a native gRPC connection.
 - Do not deploy the supplied `.env` or its development keys.
 
 See [sandbox setup](sandbox-setup.md) for the remaining external credential and callback requirements.
