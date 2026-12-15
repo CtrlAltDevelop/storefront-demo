@@ -41,7 +41,7 @@ jobs:
           flutter build web "${args[@]}"
           # Pages serves 404.html for unknown paths; reuse the app shell.
           cp build/web/index.html build/web/404.html
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: app/build/web
 
