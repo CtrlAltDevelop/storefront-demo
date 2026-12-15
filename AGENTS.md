@@ -35,4 +35,4 @@ This project demonstrates the published `django-ninja-starter` generator with a 
 
 ## Commits
 
-Commit only when the user asks. Use separate logical commits if a commit is requested. Never add attribution trailers. Follow the parent `/Users/m.zarif/GitHub/AGENTS.md` rules.
+Commit only when the user asks. Use separate logical commits if a commit is requested. Never add attribution trailers. Never commit directly on `main`; use `develop` or a feature branch.
