@@ -14,3 +14,10 @@ updates:
     target-branch: develop
     schedule:
       interval: weekly
+  - package-ecosystem: github-actions
+    assignees:
+      - CtrlAltDevelop
+    directory: "/"
+    target-branch: develop
+    schedule:
+      interval: weekly
